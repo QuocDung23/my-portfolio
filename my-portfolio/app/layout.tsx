@@ -15,10 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="vi"
-      className={geistSans.variable}
-    >
+    <html lang="vi" className={geistSans.variable}>
       <body>{children}</body>
     </html>
   );
