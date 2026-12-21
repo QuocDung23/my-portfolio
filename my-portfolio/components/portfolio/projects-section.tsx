@@ -174,8 +174,8 @@ export default function ProjectsSection({ language }: ProjectsSectionProps) {
           </h2>
           <p>
             {english
-              ? "What I’ve built, from the interface to the server."
-              : "Một số sản phẩm mình đã xây dựng từ giao diện đến máy chủ."}
+              ? "A selection of projects I’ve worked on."
+              : "Một số dự án mình đã tham gia phát triển."}
           </p>
         </div>
         <div
@@ -288,7 +288,7 @@ export default function ProjectsSection({ language }: ProjectsSectionProps) {
           })}
           {visibleProjects.length === 0 && (
             <p className="project-empty">
-              {english ? "No mobile projects yet." : "Chưa có dự án mobile."}
+              {english ? "No mobile projects yet." : "Chưa có dự án di động."}
             </p>
           )}
         </motion.div>

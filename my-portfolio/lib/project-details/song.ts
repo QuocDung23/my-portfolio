@@ -2,6 +2,7 @@ import type { ProjectDetail } from "./types";
 
 export const song: ProjectDetail = {
   name: "Song: Journal & Tasks",
+  ownership: "team",
   mark: "S",
   platforms: [
     {
@@ -9,7 +10,13 @@ export const song: ProjectDetail = {
       category: "Mobile",
       video: "/demos/song-ios.mp4",
       liveUrl: "https://apps.apple.com/app/id6767785630",
-      vi: "Ứng dụng nhật ký trên iOS cho phép ghi nhanh bằng chữ, ảnh hoặc giọng nói rồi chuyển ghi chú thành việc có lịch.",
+      note: {
+        text: {
+          vi: "Mình tham gia phát triển ứng dụng iOS của Song. Dự án không thuộc quyền sở hữu của mình nên mình không thể chia sẻ kho mã nguồn trên GitHub.",
+          en: "I contributed to Song’s iOS app. I don’t own the project, so I can’t share its GitHub repository.",
+        },
+      },
+      vi: "Ứng dụng nhật ký trên iOS cho phép ghi nhanh bằng chữ, ảnh hoặc giọng nói rồi chuyển ghi chú thành công việc đã lên lịch.",
       en: "An iOS journal for capturing text, photos and voice notes, then turning entries into scheduled tasks.",
       stack: ["React Native", "Expo", "TypeScript", "WatermelonDB"],
       technologies: ["React Native", "Expo Router", "TypeScript", "WatermelonDB", "SQLite"],

@@ -2,6 +2,7 @@ import type { ProjectDetail } from "./types";
 
 export const bkpractice: ProjectDetail = {
   name: "BKPractice",
+  ownership: "team",
   mark: "BK",
   repositories: {
     Web: "DuongPham-Barca/BKPratice-frontend",
@@ -14,10 +15,20 @@ export const bkpractice: ProjectDetail = {
       id: "bkpractice",
       category: "Web",
       video: "/demos/bkpractice-demo.mp4",
-      vi: "Nền tảng luyện lập trình trên trình duyệt với trình soạn code, chấm bài tự động và bảng xếp hạng.",
+      vi: "Nền tảng luyện lập trình trên trình duyệt với trình soạn thảo mã nguồn, chấm bài tự động và bảng xếp hạng.",
       en: "A browser-based coding practice platform with a code editor, automated judging, and leaderboards.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "NestJS"],
       liveUrl: "https://bkpractice.duckdns.org/",
+      note: {
+        text: {
+          vi: "Bản web dành cho DUT nên bạn cần tài khoản được cấp để đăng nhập.",
+          en: "The web app is built for DUT and requires an assigned account.",
+        },
+        emailLabel: {
+          vi: "Gửi email xin tài khoản demo",
+          en: "Email me for a demo account",
+        },
+      },
       technologies: ["Next.js App Router", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query"],
       role: "Frontend & Backend",
       problem: {
@@ -31,7 +42,7 @@ export const bkpractice: ProjectDetail = {
       features: {
         vi: [
           "Sinh viên có thể nộp lời giải bằng C, C++, Java hoặc Python và xem kết quả sau mỗi lần nộp.",
-          "Giảng viên quản lý khóa học, soạn quiz từ ngân hàng câu hỏi và xem báo cáo tiến độ.",
+          "Giảng viên quản lý khóa học, soạn bài trắc nghiệm từ ngân hàng câu hỏi và xem báo cáo tiến độ.",
           "Quản trị viên quản lý tài khoản người dùng và nội dung trên nền tảng.",
         ],
         en: [
@@ -45,7 +56,17 @@ export const bkpractice: ProjectDetail = {
       id: "bkpractice-ios",
       category: "Mobile",
       video: "/demos/bkpractice-ios.mp4",
-      vi: "Ứng dụng iOS để học theo khóa, làm quiz, xem kết quả chấm bài và theo dõi chuỗi ngày học.",
+      note: {
+        text: {
+          vi: "Ứng dụng iOS hiện ở giai đoạn thử nghiệm, chưa phát hành trên App Store.",
+          en: "The iOS app is available as a preview only and isn’t on the App Store yet.",
+        },
+        emailLabel: {
+          vi: "Gửi email để dùng thử",
+          en: "Email me to try the preview",
+        },
+      },
+      vi: "Ứng dụng iOS để học theo khóa, làm bài trắc nghiệm, xem kết quả chấm bài và theo dõi chuỗi ngày học.",
       en: "An iOS app for following courses, taking quizzes, reviewing submission results, and tracking learning streaks.",
       stack: ["React Native", "Expo", "TypeScript", "NestJS"],
       technologies: ["React Native", "Expo Router", "TypeScript", "NativeWind", "TanStack Query", "Zustand"],
@@ -60,7 +81,7 @@ export const bkpractice: ProjectDetail = {
       },
       features: {
         vi: [
-          "Đọc bài học và làm quiz theo từng khóa ngay trên iPhone.",
+          "Đọc bài học và làm bài trắc nghiệm theo từng khóa ngay trên iPhone.",
           "Xem kết quả chấm bài trên điện thoại sau khi nộp code trên web.",
           "Xem thứ hạng và mở lịch hoạt động để biết mình đã học liên tục bao nhiêu ngày.",
         ],

@@ -7,6 +7,7 @@ export type ProjectPlatform = Localized & {
   category: Exclude<Category, "all">;
   video: string;
   liveUrl?: string;
+  note?: { text: Localized; emailLabel?: Localized };
   stack: string[];
   technologies: string[];
   role: string;
@@ -17,6 +18,7 @@ export type ProjectPlatform = Localized & {
 
 export type ProjectDetail = {
   name: string;
+  ownership: "team" | "personal";
   mark: string;
   platforms: [ProjectPlatform, ...ProjectPlatform[]];
   repositories?: Record<string, string>;

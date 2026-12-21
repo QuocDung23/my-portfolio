@@ -2,6 +2,7 @@ import type { ProjectDetail } from "./types";
 
 export const taskManager: ProjectDetail = {
   name: "Task Manager",
+  ownership: "personal",
   mark: "✓",
   repositories: {
     Frontend: "QuocDung23/Task-Manager-FE",
@@ -18,7 +19,7 @@ export const taskManager: ProjectDetail = {
       en: "A shared Kanban board where teammates see cards move and assignments change in real time.",
       stack: ["React", "TypeScript", "Tailwind CSS"],
       technologies: ["React", "TypeScript", "Tailwind CSS", "dnd kit", "TanStack Query", "Zustand"],
-      role: "Full-stack Developer",
+      role: "Full-Stack Developer",
       problem: {
         vi: "Khi công việc được bàn ở nhiều nhóm chat, chỉ cần bỏ lỡ một tin nhắn bàn giao là khó biết ai đang phụ trách.",
         en: "When work is spread across several chats, missing a single handoff message can leave teammates unsure who’s responsible.",

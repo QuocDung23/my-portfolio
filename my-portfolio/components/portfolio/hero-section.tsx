@@ -11,7 +11,7 @@ type HeroSectionProps = {
   english: boolean;
 };
 
-const greeting = "Hi, I am Quoc Dung.";
+const greeting = "Hi, I’m Quoc Dung.";
 
 function TypedGreeting() {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -43,35 +43,42 @@ export default function HeroSection({ english }: HeroSectionProps) {
         className="hero-role"
         lang="en"
       >
-        Full-stack developer
+        Full-Stack Developer
       </motion.p>
-      <ul className="hero-values" lang="en">
+      <ul className="hero-values" lang={english ? "en" : "vi"}>
         {[
-          { label: "Clean Code", Icon: IconCode },
-          { label: "Clear Logic", Icon: IconGitBranch },
-          { label: "Better Solutions", Icon: IconBulb },
-        ].map(({ label, Icon }, index) => (
+          { en: "Clean Code", vi: "Code sạch", Icon: IconCode },
+          { en: "Clear Logic", vi: "Logic rõ ràng", Icon: IconGitBranch },
+          { en: "Better Solutions", vi: "Giải pháp tốt hơn", Icon: IconBulb },
+        ].map(({ en, vi, Icon }, index) => (
           <motion.li
             {...reveal({ delay: 0.08 + index * 0.06, y: 16, scale: 0.9 })}
-            key={label}
+            key={en}
           >
             <span key="icon" aria-hidden="true">
               <Icon size={20} stroke={1.8} />
             </span>
-            {label}
+            {english ? en : vi}
           </motion.li>
         ))}
       </ul>
-      <motion.p {...reveal({ delay: 0.12 })} className="hero-lead" lang="en">
-        Passionate about clean code, efficient solutions, and building
-        well-structured applications.
+      <motion.p
+        {...reveal({ delay: 0.12 })}
+        className="hero-lead"
+        lang={english ? "en" : "vi"}
+      >
+        {english
+          ? "I enjoy writing clean code, solving problems, and building well-structured applications."
+          : "Mình thích viết code sạch, tìm giải pháp hiệu quả và xây dựng ứng dụng có cấu trúc rõ ràng."}
       </motion.p>
       <motion.p
         {...reveal({ delay: 0.14 })}
         className="hero-stack-label"
-        lang="en"
+        lang={english ? "en" : "vi"}
       >
-        My favorite tech stack &amp; tools:
+        {english
+          ? "My favorite technologies and tools"
+          : "Công nghệ và công cụ mình yêu thích"}
       </motion.p>
       <motion.ul
         {...reveal({ delay: 0.18, y: 18, scale: 0.9 })}

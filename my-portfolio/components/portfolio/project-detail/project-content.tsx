@@ -1,8 +1,8 @@
 import {
   IconArrowUpRight, IconBrandGithub, IconCode, IconDeviceDesktop,
-  IconDeviceMobile, IconRoute, IconStack2, IconUser,
+  IconDeviceMobile, IconInfoCircle, IconRoute, IconStack2, IconUser, IconUsers,
 } from "@tabler/icons-react";
-import type { Language } from "@/lib/constants";
+import { CONTACTS, type Language } from "@/lib/constants";
 import type { ProjectDetail, ProjectPlatform } from "@/lib/project-details/types";
 
 export default function ProjectContent({ detail, platform, language, reduced }: {
@@ -12,6 +12,7 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
   reduced: boolean;
 }) {
   const { name, repositories, backend, architecture } = detail;
+  const { note } = platform;
   const en = language === "en";
 
   return (
@@ -25,6 +26,21 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
           </a>
         </div>
         <p>{platform[language]}</p>
+        {note && (
+          <aside className="pd-note" aria-label={en ? "Note" : "Lưu ý"}>
+            <IconInfoCircle size={16} aria-hidden="true" />
+            <span>
+              {note.text[language]}{" "}
+              {note.emailLabel && (
+                <a href={`${CONTACTS[0].href}?subject=${encodeURIComponent(
+                  `${name} ${platform.category} - ${en ? "Demo request" : "Đăng ký dùng thử"}`
+                )}`}>
+                  {note.emailLabel[language]}
+                </a>
+              )}
+            </span>
+          </aside>
+        )}
         <video key={platform.id} src={platform.video} controls muted playsInline loop
           autoPlay={!reduced} aria-label={`${name} ${platform.category} demo`} />
         <div className="pd-meta">
@@ -40,6 +56,10 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
               </div>
             </div>
           )}
+          <div>
+            <strong><IconUsers size={18} aria-hidden="true" />{en ? "Project type" : "Loại dự án"}</strong>
+            {detail.ownership === "team" ? (en ? "Team" : "Nhóm") : (en ? "Personal" : "Cá nhân")}
+          </div>
           <div className="pd-role">
             <strong><IconUser size={18} aria-hidden="true" />{en ? "My role" : "Vai trò"}</strong>
             {platform.role}

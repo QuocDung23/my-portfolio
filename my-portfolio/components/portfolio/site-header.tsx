@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import { NAVIGATION, type Language } from "@/lib/constants";
 import { useReducedMotion } from "./use-reveal";
 
 type SiteHeaderProps = {
   language: Language;
+  onOpenCv: React.MouseEventHandler<HTMLButtonElement>;
   onLanguageChange: (language: Language) => void;
 };
 
 /** Top navigation bar with brand mark, section links, and VI/EN switcher. */
-export default function SiteHeader({ language, onLanguageChange }: SiteHeaderProps) {
+export default function SiteHeader({ language, onLanguageChange, onOpenCv }: SiteHeaderProps) {
   const english = language === "en";
   const reduced = useReducedMotion();
   const [active, setActive] = useState<string>();
@@ -46,7 +48,8 @@ export default function SiteHeader({ language, onLanguageChange }: SiteHeaderPro
   return (
     <header className="site-header">
       <a className="brand" href="#intro">
-        <span aria-hidden="true" /> Quoc Dung
+        <Image src="/quoc-dung.webp" alt="" width={36} height={36} unoptimized />
+        Quoc Dung
       </a>
       <nav className="site-nav" aria-label={english ? "Main navigation" : "Điều hướng chính"}>
         {NAVIGATION.map((item) => (
@@ -61,6 +64,9 @@ export default function SiteHeader({ language, onLanguageChange }: SiteHeaderPro
             )}
           </a>
         ))}
+        <button type="button" className="nav-cv" aria-haspopup="dialog" onClick={onOpenCv}>
+          {english ? "My CV" : "CV của mình"}
+        </button>
       </nav>
       <div className="language-switch" role="group" aria-label={english ? "Language" : "Ngôn ngữ"}>
         <button type="button" lang="vi" aria-label="VI (Tiếng Việt)" aria-pressed={!english} onClick={() => onLanguageChange("vi")}>

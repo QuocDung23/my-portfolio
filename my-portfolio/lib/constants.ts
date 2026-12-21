@@ -64,13 +64,13 @@ export const SKILLS = [
 export const TIMELINE = [
   {
     date: "2026",
-    label: "Intern",
+    label: "Internship",
     role: "Software Engineering Intern",
     organization: "STI Technology Solutions JSC",
   },
   {
     date: "2022-2027",
-    label: "Study",
+    label: "Education",
     role: "Software Engineering Student",
     organization:
       "The University of Danang, University of Science and Technology",
@@ -85,6 +85,12 @@ export const CONTACTS = [
     label: EMAIL,
     href: `mailto:${EMAIL}`,
     position: "mail",
+  },
+  {
+    name: "LinkedIn",
+    label: "Dũng Nguyễn",
+    href: "https://www.linkedin.com/in/d%C5%A9ng-nguy%E1%BB%85n-086a9b38a/",
+    position: "linkedin",
   },
   {
     name: "GitHub",
