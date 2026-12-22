@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IconMaximize, IconMinus, IconX } from "@tabler/icons-react";
 import { useReducedMotion } from "./use-reveal";
@@ -7,16 +8,16 @@ import { genie } from "./project-detail/genie";
 import "./project-detail/project-window.css";
 
 export default function MacWindow({
-  trigger, titleId, english: en, toolbar, children, className = "", onDismiss,
+  trigger, titleId, toolbar, children, className = "", onDismiss,
 }: {
   trigger: HTMLButtonElement;
   titleId: string;
-  english: boolean;
   toolbar: ReactNode;
   children: ReactNode;
   className?: string;
   onDismiss: () => void;
 }) {
+  const { t } = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const animation = useRef<Animation | null>(null);
   const card = trigger.closest("article") ?? trigger;
@@ -86,19 +87,19 @@ export default function MacWindow({
     >
       <header>
         <div className="pd-lights">
-          <button onClick={dismiss} aria-label={en ? "Close" : "Đóng"}>
+          <button onClick={dismiss} aria-label={t("window.close")}>
             <IconX />
           </button>
           <button
             onClick={dismiss}
-            aria-label={en ? "Minimize" : "Thu nhỏ cửa sổ"}
+            aria-label={t("window.minimize")}
           >
             <IconMinus />
           </button>
           <button
             onClick={() => setExpanded(!expanded)}
             aria-pressed={expanded}
-            aria-label={en ? "Maximize window" : "Phóng to cửa sổ"}
+            aria-label={t("window.maximize")}
           >
             <IconMaximize />
           </button>

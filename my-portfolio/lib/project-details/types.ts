@@ -1,22 +1,17 @@
-import type { Category, Language } from "../constants";
+import type en from "../locales/en";
+import type { Category } from "../constants";
 
-type Localized<T = string> = Record<Language, T>;
-
-export type ProjectPlatform = Localized & {
-  id: string;
+export type ProjectPlatform = {
+  id: keyof typeof en.work;
   category: Exclude<Category, "all">;
   video: string;
   liveUrl?: string;
-  note?: { text: Localized; emailLabel?: Localized };
   stack: string[];
   technologies: string[];
-  role: string;
-  problem: Localized;
-  goal: Localized;
-  features: Localized<string[]>;
 };
 
 export type ProjectDetail = {
+  id: keyof typeof en.architecture;
   name: string;
   ownership: "team" | "personal";
   mark: string;
@@ -28,8 +23,5 @@ export type ProjectDetail = {
     gateway: string;
     service: string;
     modules: string[];
-    overview: Localized;
-    coreTitle?: Localized;
-    core: Localized;
   };
 };

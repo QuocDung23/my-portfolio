@@ -1,0 +1,34 @@
+{
+  "platforms": {
+    "bkpractice": {
+      "summary": "A browser-based coding practice platform with a code editor, automated judging, and leaderboards.",
+      "problem": "A solution can pass the sample cases and still fail other tests. Students need feedback on each submission, while instructors need a view of the whole class’s progress.",
+      "goal": "Let students use automated feedback to revise and resubmit their code in the browser. Give instructors a progress report for each course.",
+      "features": [
+        "Students can submit solutions in C, C++, Java or Python and review the results of each attempt.",
+        "Instructors manage courses, build quizzes from a question bank and review progress reports.",
+        "Administrators manage user accounts and content across the platform."
+      ],
+      "role": "Frontend & Backend",
+      "text": "The web app is built for DUT and requires an assigned account.",
+      "emailLabel": "Email me for a demo account"
+    },
+    "bkpractice-ios": {
+      "summary": "An iOS app for following courses, taking quizzes, reviewing submission results, and tracking learning streaks.",
+      "problem": "Students usually write and submit code on a computer. They may be away from it when they want to check a result or revisit a lesson.",
+      "goal": "Let students keep studying on their iPhone and maintain a single learning streak across the web and iOS apps.",
+      "features": [
+        "Read lessons and take quizzes for each course on iPhone.",
+        "Check the results of code submitted on the web.",
+        "Check your rank on the leaderboard and see your learning streak on the activity calendar."
+      ],
+      "role": "Mobile & Backend",
+      "text": "The iOS app is available as a preview only and isn’t on the App Store yet.",
+      "emailLabel": "Email me to try the preview"
+    }
+  },
+  "architecture": {
+    "overview": "BKPractice uses a client-server model. The web and iOS apps share an API Gateway built with a layered architecture. Behind the gateway, we split the backend into five microservices by business domain.",
+    "core": "Learning and Judge both use hexagonal architecture. In Learning, we use domain-driven design to model courses. Judge runs submissions through a grading pipeline with a separate runner for each language. We use Clean Architecture for Submission and for selected workflows in Identity and Community."
+  }
+}

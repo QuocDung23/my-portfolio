@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import meta from "@/lib/locales/en/meta.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -8,14 +9,13 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Nguyễn Quốc Dũng | Software Developer",
-  description:
-    "Portfolio của Nguyễn Quốc Dũng, software developer: React, Next.js, Express và Task Manager | ứng dụng quản lý công việc nhóm theo thời gian thực.",
+  title: meta.title,
+  description: meta.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={geistSans.variable}>
+    <html lang="en" className={geistSans.variable}>
       <body>{children}</body>
     </html>
   );

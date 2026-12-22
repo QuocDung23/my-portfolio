@@ -1,8 +1,8 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
 import { IconDeviceDesktop, IconDeviceMobile } from "@tabler/icons-react";
-import type { Language } from "@/lib/constants";
 import type { ProjectDetail, ProjectPlatform } from "@/lib/project-details/types";
 import { useReducedMotion } from "../use-reveal";
 import MacWindow from "../mac-window";
@@ -16,26 +16,23 @@ export type ProjectSelection = {
 
 export default function ProjectWindow({
   selection: { trigger, detail, platform },
-  language,
   onDismiss,
 }: {
   selection: ProjectSelection;
-  language: Language;
   onDismiss: () => void;
 }) {
+  const { t } = useTranslation();
   const [selected, setSelected] = useState(platform);
   const reduced = useReducedMotion();
-  const en = language === "en";
   const body = useRef<HTMLDivElement>(null);
 
   return (
     <MacWindow
       trigger={trigger}
       titleId="pd-title"
-      english={en}
       onDismiss={onDismiss}
       toolbar={detail.platforms.length > 1 && (
-        <div className="pd-switch" role="group" aria-label={en ? "Platform" : "Nền tảng"}>
+        <div className="pd-switch" role="group" aria-label={t("projects.platform")}>
           {detail.platforms.map((item) => {
             const Icon = item.category === "Mobile" ? IconDeviceMobile : IconDeviceDesktop;
             return (
@@ -48,7 +45,7 @@ export default function ProjectWindow({
                   body.current?.scrollTo(0, 0);
                 }}
               >
-                <Icon size={17} /> {item.category}
+                <Icon size={17} /> {t(`platform.${item.category}`)}
               </button>
             );
           })}
@@ -60,9 +57,9 @@ export default function ProjectWindow({
         ref={body}
         tabIndex={0}
         role="region"
-        aria-label={en ? "Project details" : "Chi tiết dự án"}
+        aria-label={t("projects.details")}
       >
-        <ProjectContent detail={detail} platform={selected} language={language} reduced={reduced} />
+        <ProjectContent detail={detail} platform={selected} reduced={reduced} />
       </div>
     </MacWindow>
   );

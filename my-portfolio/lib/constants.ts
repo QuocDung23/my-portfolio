@@ -2,13 +2,11 @@ import { bkpractice } from "./project-details/bkpractice";
 import { taskManager } from "./project-details/task-manager";
 import { song } from "./project-details/song";
 
-export type Language = "vi" | "en";
-
 export const NAVIGATION = [
-  { id: "taskmgr", vi: "Dự án", en: "Projects" },
-  { id: "tech", vi: "Kỹ năng", en: "Skills" },
-  { id: "journey", vi: "Hành trình", en: "Journey" },
-  { id: "contact", vi: "Liên hệ", en: "Contact" },
+  { id: "taskmgr" },
+  { id: "tech" },
+  { id: "journey" },
+  { id: "contact" },
 ] as const;
 
 export const HERO_TECHS = [
@@ -64,16 +62,11 @@ export const SKILLS = [
 export const TIMELINE = [
   {
     date: "2026",
-    label: "Internship",
-    role: "Software Engineering Intern",
-    organization: "STI Technology Solutions JSC",
+    id: "internship",
   },
   {
     date: "2022-2027",
-    label: "Education",
-    role: "Software Engineering Student",
-    organization:
-      "The University of Danang, University of Science and Technology",
+    id: "education",
   },
 ] as const;
 

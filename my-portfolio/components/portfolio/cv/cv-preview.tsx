@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
 import "react-pdf/dist/Page/AnnotationLayer.css";
@@ -7,15 +8,15 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url,
 ).toString();
 
-export default function CvPreview({ file, width, english }: {
+export default function CvPreview({ file, width }: {
   file: string;
   width: number;
-  english: boolean;
 }) {
+  const { t } = useTranslation();
   const [pages, setPages] = useState(0);
-  const loading = english ? "Loading CV…" : "Đang tải CV…";
+  const loading = t("cv.loading");
   const error = <a href={file} target="_blank" rel="noreferrer">
-    {english ? "Preview unavailable. Open PDF" : "Không thể xem trước. Mở PDF"}
+    {t("cv.error")}
   </a>;
   return (
     <Document file={file} loading={loading} error={error} externalLinkTarget="_blank"

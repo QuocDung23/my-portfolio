@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { useReveal } from "./use-reveal";
 import {
@@ -37,12 +38,12 @@ function KeyRow({ keys }: { keys: string[] }) {
 }
 
 type ContactSectionProps = {
-  english: boolean;
   onOpenCv: React.MouseEventHandler<HTMLButtonElement>;
 };
 
 /** Contact CTA paired with the keyboard-grid social links. */
-export default function ContactSection({ english, onOpenCv }: ContactSectionProps) {
+export default function ContactSection({ onOpenCv }: ContactSectionProps) {
+  const { t } = useTranslation();
   const reveal = useReveal();
   return (
     <section
@@ -52,20 +53,18 @@ export default function ContactSection({ english, onOpenCv }: ContactSectionProp
     >
       <motion.div {...reveal({ x: -28, y: 12 })} className="contact-copy">
         <h2 id="contact-title">
-          {english ? "Open to" : "Sẵn sàng đón nhận"}{" "}
-          <span>{english ? "new opportunities." : "cơ hội mới."}</span>
+          {t("contact.open")}{" "}
+          <span>{t("contact.opportunities")}</span>
         </h2>
         <p>
-          {english
-            ? "I’m looking for a team where I can learn from other developers and contribute to real-world projects."
-            : "Mình mong muốn được làm việc cùng những người có kinh nghiệm, học hỏi từ họ và đóng góp vào các dự án thực tế."}
+          {t("contact.body")}
         </p>
         <a className="contact-action" href={CONTACTS[0].href}>
-          {english ? "Get in touch" : "Liên hệ với mình"}
+          {t("contact.getInTouch")}
           <IconArrowRight size={20} stroke={1.6} aria-hidden="true" />
           <span className="button button-primary">
             <IconSend size={17} aria-hidden="true" />
-            {english ? "Email me" : "Gửi email"}
+            {t("contact.email")}
           </span>
         </a>
       </motion.div>
@@ -97,8 +96,8 @@ export default function ContactSection({ english, onOpenCv }: ContactSectionProp
         <button type="button" className="contact-card contact-cv" aria-haspopup="dialog" onClick={onOpenCv}>
           <IconFileCv size={23} aria-hidden="true" />
           <IconArrowUpRight className="contact-arrow" size={17} aria-hidden="true" />
-          <strong>{english ? "My CV" : "CV của mình"}</strong>
-          <span className="contact-address">{english ? "View & download" : "Xem và tải về"} · PDF</span>
+          <strong>{t("cv.title")}</strong>
+          <span className="contact-address">{t("cv.view")} · PDF</span>
         </button>
         <div className="key-row" aria-hidden="true">
           <span className="key">

@@ -1,0 +1,34 @@
+{
+  "platforms": {
+    "bkpractice": {
+      "summary": "Nền tảng luyện lập trình trên trình duyệt với trình soạn thảo mã nguồn, chấm bài tự động và bảng xếp hạng.",
+      "problem": "Một lời giải có thể đúng với dữ liệu mẫu nhưng vẫn sai ở những trường hợp khác. Sinh viên cần phản hồi sau mỗi lần nộp bài, còn giảng viên cần nắm tiến độ của cả lớp.",
+      "goal": "Giúp sinh viên dựa vào kết quả chấm tự động để sửa và thử lại ngay trên trình duyệt. Giảng viên có thể theo dõi cả lớp qua báo cáo của từng khóa học.",
+      "features": [
+        "Sinh viên có thể nộp lời giải bằng C, C++, Java hoặc Python và xem kết quả sau mỗi lần nộp.",
+        "Giảng viên quản lý khóa học, soạn bài trắc nghiệm từ ngân hàng câu hỏi và xem báo cáo tiến độ.",
+        "Quản trị viên quản lý tài khoản người dùng và nội dung trên nền tảng."
+      ],
+      "role": "Frontend và backend",
+      "text": "Bản web dành cho DUT nên bạn cần tài khoản được cấp để đăng nhập.",
+      "emailLabel": "Gửi email xin tài khoản demo"
+    },
+    "bkpractice-ios": {
+      "summary": "Ứng dụng iOS để học theo khóa, làm bài trắc nghiệm, xem kết quả chấm bài và theo dõi chuỗi ngày học.",
+      "problem": "Sau khi rời máy tính, sinh viên vẫn có thể muốn xem kết quả bài vừa nộp hoặc tranh thủ ôn bài.",
+      "goal": "Giúp sinh viên học tiếp trên iPhone và duy trì chuỗi ngày học khi chuyển giữa web và ứng dụng.",
+      "features": [
+        "Đọc bài học và làm bài trắc nghiệm theo từng khóa ngay trên iPhone.",
+        "Xem kết quả chấm bài trên điện thoại sau khi nộp code trên web.",
+        "Xem thứ hạng và mở lịch hoạt động để biết mình đã học liên tục bao nhiêu ngày."
+      ],
+      "role": "Di động và backend",
+      "text": "Ứng dụng iOS hiện ở giai đoạn thử nghiệm, chưa phát hành trên App Store.",
+      "emailLabel": "Gửi email để dùng thử"
+    }
+  },
+  "architecture": {
+    "overview": "BKPractice dùng mô hình client-server. Bản web và ứng dụng iOS dùng chung một API Gateway được tổ chức theo kiến trúc phân lớp (Layered Architecture). Phía sau Gateway, nhóm chia backend thành 5 microservice theo nghiệp vụ.",
+    "core": "Learning và Judge cùng dùng Hexagonal Architecture. Với Learning, nhóm áp dụng Domain-Driven Design để mô hình hóa khóa học. Judge tổ chức các bước chấm bài thành một pipeline với bộ chạy riêng cho từng ngôn ngữ. Nhóm áp dụng Clean Architecture cho Submission và một số luồng nghiệp vụ trong Identity và Community."
+  }
+}

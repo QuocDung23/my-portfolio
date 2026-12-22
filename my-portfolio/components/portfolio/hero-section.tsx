@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslation } from "react-i18next";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { useReveal } from "./use-reveal";
@@ -7,23 +8,19 @@ import { IconCode, IconGitBranch, IconBulb } from "@tabler/icons-react";
 import Image from "next/image";
 import { HERO_TECHS } from "@/lib/constants";
 
-type HeroSectionProps = {
-  english: boolean;
-};
-
-const greeting = "Hi, I’m Quoc Dung.";
-
-function TypedGreeting() {
+function TypedGreeting({ greeting }: { greeting: string }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const typing = useInView(heading);
+  const pause = greeting.indexOf(",");
 
   return (
-    <h1 ref={heading} lang="en" aria-label={greeting} data-typing={typing}>
+    <h1 ref={heading} aria-label={greeting} data-typing={typing}>
       {greeting.split("").map((letter, index) => (
         <span
           key={index}
+          data-pause={index === pause}
           aria-hidden="true"
-          style={{ animationDelay: `${index * 70 + (index > 2 ? 180 : 0)}ms` }}
+          style={{ animationDelay: `${index * 70 + (pause >= 0 && index > pause ? 180 : 0)}ms` }}
         >
           {letter}
         </span>
@@ -33,57 +30,52 @@ function TypedGreeting() {
 }
 
 /** Opening hero section with introduction, CTAs, and favorite tech icons. */
-export default function HeroSection({ english }: HeroSectionProps) {
+export default function HeroSection() {
+  const { t } = useTranslation();
   const reveal = useReveal();
+  const greeting = t("hero.greeting");
   return (
     <section className="hero" id="intro">
-      <TypedGreeting />
+      <TypedGreeting key={greeting} greeting={greeting} />
       <motion.p
         {...reveal({ delay: 0.05, y: 16 })}
         className="hero-role"
-        lang="en"
       >
-        Full-Stack Developer
+        {t("hero.role")}
       </motion.p>
-      <ul className="hero-values" lang={english ? "en" : "vi"}>
+      <ul className="hero-values">
         {[
-          { en: "Clean Code", vi: "Code sạch", Icon: IconCode },
-          { en: "Clear Logic", vi: "Logic rõ ràng", Icon: IconGitBranch },
-          { en: "Better Solutions", vi: "Giải pháp tốt hơn", Icon: IconBulb },
-        ].map(({ en, vi, Icon }, index) => (
+          { label: t("hero.code"), Icon: IconCode },
+          { label: t("hero.logic"), Icon: IconGitBranch },
+          { label: t("hero.solutions"), Icon: IconBulb },
+        ].map(({ label, Icon }, index) => (
           <motion.li
             {...reveal({ delay: 0.08 + index * 0.06, y: 16, scale: 0.9 })}
-            key={en}
+            key={index}
           >
             <span key="icon" aria-hidden="true">
               <Icon size={20} stroke={1.8} />
             </span>
-            {english ? en : vi}
+            {label}
           </motion.li>
         ))}
       </ul>
       <motion.p
         {...reveal({ delay: 0.12 })}
         className="hero-lead"
-        lang={english ? "en" : "vi"}
       >
-        {english
-          ? "I enjoy writing clean code, solving problems, and building well-structured applications."
-          : "Mình thích viết code sạch, tìm giải pháp hiệu quả và xây dựng ứng dụng có cấu trúc rõ ràng."}
+        {t("hero.lead")}
       </motion.p>
       <motion.p
         {...reveal({ delay: 0.14 })}
         className="hero-stack-label"
-        lang={english ? "en" : "vi"}
       >
-        {english
-          ? "My favorite technologies and tools"
-          : "Công nghệ và công cụ mình yêu thích"}
+        {t("hero.stack")}
       </motion.p>
       <motion.ul
         {...reveal({ delay: 0.18, y: 18, scale: 0.9 })}
         className="hero-stack"
-        aria-label={english ? "Favorite tools" : "Công nghệ yêu thích"}
+        aria-label={t("hero.tools")}
       >
         {HERO_TECHS.map((name) => (
           <li key={name} title={name}>
@@ -98,10 +90,10 @@ export default function HeroSection({ english }: HeroSectionProps) {
       </motion.ul>
       <motion.div {...reveal({ delay: 0.24, y: 16 })} className="hero-actions">
         <a className="button button-primary" href="#taskmgr">
-          {english ? "View projects" : "Xem dự án"}
+          {t("hero.viewProjects")}
         </a>
         <a className="button" href="#contact">
-          {english ? "Contact" : "Liên hệ"}
+          {t("nav.contact")}
         </a>
       </motion.div>
     </section>
