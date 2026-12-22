@@ -1,19 +1,23 @@
+import { useTranslation } from "react-i18next";
 import {
   IconArrowUpRight, IconBrandGithub, IconCode, IconDeviceDesktop,
   IconDeviceMobile, IconInfoCircle, IconRoute, IconStack2, IconUser, IconUsers,
 } from "@tabler/icons-react";
-import { CONTACTS, type Language } from "@/lib/constants";
+import { CONTACTS } from "@/lib/constants";
 import type { ProjectDetail, ProjectPlatform } from "@/lib/project-details/types";
 
-export default function ProjectContent({ detail, platform, language, reduced }: {
+export default function ProjectContent({ detail, platform, reduced }: {
   detail: ProjectDetail;
   platform: ProjectPlatform;
-  language: Language;
   reduced: boolean;
 }) {
+  const { t } = useTranslation();
   const { name, repositories, backend, architecture } = detail;
-  const { note } = platform;
-  const en = language === "en";
+  const key = `work.${platform.id}`;
+  const note = t(`${key}.text`, { defaultValue: "" });
+  const emailLabel = t(`${key}.emailLabel`, { defaultValue: "" });
+  const features = t(`${key}.features`, { returnObjects: true }) as string[];
+  const coreTitle = t(`architecture.${detail.id}.coreTitle`, { defaultValue: "" });
 
   return (
     <>
@@ -21,28 +25,28 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
         <div className="pd-heading">
           <h4 id="pd-title">{name}</h4>
           <a href={platform.liveUrl ?? platform.video} target="_blank" rel="noreferrer"
-            aria-label={`Demo ${name} ${platform.category}`}>
+            aria-label={`Demo ${name} ${t(`platform.${platform.category}`)}`}>
             Demo <IconArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <p>{platform[language]}</p>
+        <p>{t(`${key}.summary`)}</p>
         {note && (
-          <aside className="pd-note" aria-label={en ? "Note" : "Lưu ý"}>
+          <aside className="pd-note" aria-label={t("projects.note")}>
             <IconInfoCircle size={16} aria-hidden="true" />
             <span>
-              {note.text[language]}{" "}
-              {note.emailLabel && (
+              {note}{" "}
+              {emailLabel && (
                 <a href={`${CONTACTS[0].href}?subject=${encodeURIComponent(
-                  `${name} ${platform.category} - ${en ? "Demo request" : "Đăng ký dùng thử"}`
+                  `${name} ${t(`platform.${platform.category}`)} - ${t("projects.demoRequest")}`
                 )}`}>
-                  {note.emailLabel[language]}
+                  {emailLabel}
                 </a>
               )}
             </span>
           </aside>
         )}
         <video key={platform.id} src={platform.video} controls muted playsInline loop
-          autoPlay={!reduced} aria-label={`${name} ${platform.category} demo`} />
+          autoPlay={!reduced} aria-label={`${name} ${t(`platform.${platform.category}`)} demo`} />
         <div className="pd-meta">
           {repositories && (
             <div>
@@ -57,39 +61,39 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
             </div>
           )}
           <div>
-            <strong><IconUsers size={18} aria-hidden="true" />{en ? "Project type" : "Loại dự án"}</strong>
-            {detail.ownership === "team" ? (en ? "Team" : "Nhóm") : (en ? "Personal" : "Cá nhân")}
+            <strong><IconUsers size={18} aria-hidden="true" />{t("projects.type")}</strong>
+            {t(`projects.${detail.ownership}`)}
           </div>
           <div className="pd-role">
-            <strong><IconUser size={18} aria-hidden="true" />{en ? "My role" : "Vai trò"}</strong>
-            {platform.role}
+            <strong><IconUser size={18} aria-hidden="true" />{t("projects.role")}</strong>
+            {t(`${key}.role`)}
           </div>
         </div>
         <div className="pd-context">
           <div>
-            <h5>{en ? "The problem" : "Vấn đề cần giải quyết"}</h5>
-            <p>{platform.problem[language]}</p>
+            <h5>{t("projects.problem")}</h5>
+            <p>{t(`${key}.problem`)}</p>
           </div>
           <div>
-            <h5>{en ? "Goal" : "Mục tiêu"}</h5>
-            <p>{platform.goal[language]}</p>
+            <h5>{t("projects.goal")}</h5>
+            <p>{t(`${key}.goal`)}</p>
           </div>
         </div>
       </div>
       <div className="pd-info">
-        <h4><IconCode />{en ? "How it works" : "Tính năng chính"}</h4>
+        <h4><IconCode />{t("projects.features")}</h4>
         <ul>
-          {platform.features[language].map(feature => <li key={feature}>{feature}</li>)}
+          {features.map(feature => <li key={feature}>{feature}</li>)}
         </ul>
-        <h4><IconStack2 />{en ? "Technology" : "Công nghệ"}</h4>
+        <h4><IconStack2 />{t("skills.technology")}</h4>
         <dl>
-          <dt>{platform.category}</dt>
+          <dt>{t(`platform.${platform.category}`)}</dt>
           <dd>{platform.technologies.join(", ")}</dd>
           {backend && <><dt>Backend</dt><dd>{backend.join(", ")}</dd></>}
         </dl>
         {architecture && (
           <>
-            <h4><IconRoute />{en ? "System architecture" : "Kiến trúc tổng quan"}</h4>
+            <h4><IconRoute />{t("projects.architecture")}</h4>
             <div className="pd-architecture" lang="en">
               <div className="pd-clients">
                 {architecture.clients.map(({ category, label }) => {
@@ -103,10 +107,10 @@ export default function ProjectContent({ detail, platform, language, reduced }: 
                 <span>{architecture.modules.join(", ")}</span>
               </div>
             </div>
-            <p>{architecture.overview[language]}</p>
+            <p>{t(`architecture.${detail.id}.overview`)}</p>
             <p>
-              {architecture.coreTitle && <strong>{architecture.coreTitle[language]} </strong>}
-              {architecture.core[language]}
+              {coreTitle && <strong>{coreTitle} </strong>}
+              {t(`architecture.${detail.id}.core`)}
             </p>
           </>
         )}

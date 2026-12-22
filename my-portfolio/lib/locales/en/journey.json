@@ -1,0 +1,12 @@
+{
+  "internship": {
+    "label": "Internship",
+    "role": "Software Engineering Intern",
+    "organization": "STI Technology Solutions JSC"
+  },
+  "education": {
+    "label": "Education",
+    "role": "Software Engineering Student",
+    "organization": "The University of Danang, University of Science and Technology"
+  }
+}

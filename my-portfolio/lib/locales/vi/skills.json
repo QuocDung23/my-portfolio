@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "Frontend": "Frontend",
+    "Backend": "Backend",
+    "Database": "Cơ sở dữ liệu",
+    "Tools": "Công cụ"
+  },
+  "foldersLabel": "Thư mục kỹ năng",
+  "title": "Công nghệ mình dùng",
+  "language": "Ngôn ngữ: TypeScript",
+  "viewMode": "Chế độ xem",
+  "list": "Dạng danh sách",
+  "grid": "Dạng lưới",
+  "folders": "Nhóm",
+  "technology": "Công nghệ",
+  "technologies": "công nghệ",
+  "shortcuts": "Lối tắt thư mục"
+}

@@ -163,7 +163,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
     animation: type-caret 70ms step-end;
     animation-delay: inherit;
   }
-  .hero h1[data-typing="true"] span:nth-child(3)::after { animation-duration: 250ms; }
+  .hero h1[data-typing="true"] span[data-pause="true"]::after { animation-duration: 250ms; }
   .hero h1[data-typing="true"] span:last-child::after {
     left: calc(100% + 0.08em);
     animation-name: blink-caret;

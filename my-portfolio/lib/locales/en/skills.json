@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "Frontend": "Frontend",
+    "Backend": "Backend",
+    "Database": "Database",
+    "Tools": "Tools"
+  },
+  "foldersLabel": "Skill folders",
+  "title": "Technologies I use",
+  "language": "Language: TypeScript",
+  "viewMode": "View mode",
+  "list": "List view",
+  "grid": "Grid view",
+  "folders": "Folders",
+  "technology": "Technology",
+  "technologies": "technologies",
+  "shortcuts": "Folder shortcuts"
+}

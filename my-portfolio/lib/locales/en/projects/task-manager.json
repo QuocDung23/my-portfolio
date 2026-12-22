@@ -1,0 +1,20 @@
+{
+  "platforms": {
+    "task-manager": {
+      "summary": "A shared Kanban board where teammates see cards move and assignments change in real time.",
+      "problem": "When work is spread across several chats, missing a single handoff message can leave teammates unsure who’s responsible.",
+      "goal": "Give the team one board to track progress, with the current assignee and latest discussion on each card.",
+      "features": [
+        "Drag a card to another column to change its status, or move it up or down to reorder the list.",
+        "Assign each card to a teammate and add labels to group related tasks.",
+        "Comment on a card, review its activity history and get notified of updates."
+      ],
+      "role": "Full-Stack Developer"
+    }
+  },
+  "architecture": {
+    "overview": "The React client loads tasks and sends updates through an Express API. On the server, Prisma handles reads and writes to PostgreSQL.",
+    "coreTitle": "Live board updates.",
+    "core": "I used a separate Socket.IO room for each board. When someone moves a card or reassigns a task, everyone viewing that board sees the change without refreshing the page."
+  }
+}

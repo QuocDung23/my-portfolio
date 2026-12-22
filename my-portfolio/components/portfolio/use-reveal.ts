@@ -2,6 +2,7 @@
 
 import type { MotionProps } from "motion/react";
 import { useSyncExternalStore } from "react";
+import { revealHideTransition, revealTransition } from "./animations";
 
 const query = "(prefers-reduced-motion: reduce)";
 
@@ -34,20 +35,8 @@ export function useReveal() {
     return {
       "data-reveal": "",
       initial: { opacity: 0, x, y, scale },
-      animate: { opacity: 0, x, y, scale, transition: { duration: 0.16 } },
-      whileInView: {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        transition: {
-          delay,
-          duration: 0.68,
-          ease: [0.16, 1, 0.3, 1],
-          opacity: { delay, duration: 0.36 },
-          scale: { delay, type: "spring", stiffness: 180, damping: 19 },
-        },
-      },
+      animate: { opacity: 0, x, y, scale, transition: revealHideTransition },
+      whileInView: { opacity: 1, x: 0, y: 0, scale: 1, transition: revealTransition(delay) },
       viewport: { once: false, amount: "some" },
     };
   };

@@ -1,0 +1,21 @@
+{
+  "platforms": {
+    "song-ios": {
+      "summary": "An iOS journal for capturing text, photos and voice notes, then turning entries into scheduled tasks.",
+      "problem": "Sometimes you only realize there’s something to do when you reread a journal entry or play back a voice note. In the moment, you just want to get the thought down.",
+      "goal": "Let people jot down a thought now and turn the original note into a scheduled task when they’re ready.",
+      "features": [
+        "Write entries, attach photos or voice recordings and revisit them on a timeline.",
+        "Find notes by label, pin important entries or merge notes on the same topic.",
+        "Turn a note into a task, set a custom time slot and see it in your upcoming tasks."
+      ],
+      "role": "Mobile Developer",
+      "text": "I contributed to Song’s iOS app. I don’t own the project, so I can’t share its GitHub repository."
+    }
+  },
+  "architecture": {
+    "overview": "Song stores journal entries on the device using WatermelonDB and SQLite. Journal and Quests handle notes and tasks separately from the React Native interface.",
+    "coreTitle": "My contribution.",
+    "core": "I built the tools for labeling and merging notes in Journal and added custom time slots for tasks in Quests. I also wrote tests to verify the WatermelonDB schema migration from version 10 to 11."
+  }
+}
